@@ -1,0 +1,69 @@
+.robot-helper {
+  position: fixed;
+  z-index: 32;
+  --dock-right: max(16px, env(safe-area-inset-right));
+  --dock-bottom: max(14px, env(safe-area-inset-bottom));
+  --travel-x: min(0px, calc(100% - 100vw + var(--dock-right) + max(16px, env(safe-area-inset-left))));
+  --travel-y: min(0px, calc(100% - 100dvh + var(--dock-bottom) + max(88px, env(safe-area-inset-top))));
+  right: var(--dock-right);
+  bottom: var(--dock-bottom);
+  color: var(--ink);
+  animation: robot-perimeter 70s ease-in-out infinite;
+}
+@keyframes robot-perimeter {
+  0%, 6%, 100% { transform: translate(0, 0); }
+  20%, 25% { transform: translate(0, var(--travel-y)); }
+  46%, 51% { transform: translate(var(--travel-x), var(--travel-y)); }
+  67%, 72% { transform: translate(var(--travel-x), 0); }
+}
+.robot-helper[data-open=true], .robot-helper:has(:focus-visible), .robot-helper:active { animation-play-state: paused; }
+@media (hover: hover) { .robot-helper:hover { animation-play-state: paused; } }
+.robot-helper[data-compact=true] { animation: none; }
+.robot-helper[data-positioned=true] { animation: none !important; transform: none !important; }
+.robot-helper[data-dragging=true] { cursor: grabbing; user-select: none; }
+.robot-helper button { font: inherit; cursor: pointer; }
+.robot-launch { display: grid; place-items: center; width: 80px; height: 84px; border: 0; border-radius: 26px; background: transparent; color: var(--primary); touch-action: none; cursor: grab; }
+.robot-helper[data-dragging=true] .robot-launch { cursor: grabbing; }
+.robot-launch.compact { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.robot-figure { position: relative; display: block; width: 64px; height: 74px; filter: drop-shadow(0 4px 3px #0c081a48); }
+.robot-figure.is-happy { animation: robot-hop .65s ease-out; }
+@keyframes robot-hop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-8px) rotate(-7deg); }
+  70% { transform: translateY(-2px) rotate(5deg); }
+}
+.robot-helper[data-open=true] .robot-visor b { width: 8px; height: 6px; border-top: 2px solid #ffe9ff; border-radius: 50% 50% 0 0; background: none; box-shadow: none; }
+.robot-helper[data-open=true] .robot-visor::after { content: ''; position: absolute; bottom: 4px; width: 8px; height: 5px; border-bottom: 2px solid #eec9ff; border-radius: 50%; }
+.robot-helper[data-open=true] .robot-arm.right { transform-origin: center 20%; animation: robot-wave .34s ease-in-out 3 alternate; }
+@keyframes robot-wave { from { transform: rotate(-25deg); } to { transform: rotate(-110deg); } }
+.robot-figure i { position: absolute; display: block; }
+.robot-head, .robot-torso, .robot-arm { background: linear-gradient(138deg,#fff 10%,#ecebf5 45%,#a9a6bc 88%,#777389); border: 1px solid #9c9aaa; }
+.robot-head { inset: 9px 4px auto; height: 40px; border-radius: 48% 48% 36% 36%; box-shadow: inset 0 2px 2px white; }
+.robot-aerial { top: 2px; right: 17px; height: 10px; width: 3px; background: #9590a7; transform: rotate(15deg); }
+.robot-aerial::before { content: ''; position: absolute; top: -1px; left: -2px; width: 7px; height: 7px; background: #bf9aff; border-radius: 50%; }
+.robot-figure .robot-visor { inset: 6px 4px 4px; border-radius: 48% 48% 38% 38%; background: linear-gradient(155deg,#68657c -5%,#1c1927 42%,#100f17 78%); display: flex; justify-content: center; align-items: center; gap: 12px; }
+.robot-visor b { height: 7px; width: 5px; background: #faf6ff; border-radius: 50%; box-shadow: 0 0 4px #cfb8ff; }
+.robot-torso { inset: 44px 12px 6px; border-radius: 9px 9px 14px 14px; text-align: center; }
+.robot-torso b { display: inline-grid; place-items: center; margin-top: 4px; width: 21px; height: 14px; border-radius: 5px; color: #dabfff; background: #312b41; font: bold 10px/1 monospace; }
+.robot-arm { top: 46px; width: 11px; height: 18px; border-radius: 60%; }
+.robot-arm.left { left: 4px; transform: rotate(22deg); }
+.robot-arm.right { right: 4px; transform: rotate(-22deg); }
+.robot-feet { bottom: 1px; left: 13px; width: 15px; height: 11px; border-radius: 50%; background: #514d62; box-shadow: 23px 0 #514d62; }
+.robot-panel { position: absolute; bottom: calc(100% + 6px); right: 0; width: min(304px, calc(100vw - 32px)); max-height: calc(100dvh - 124px); overflow: auto; overscroll-behavior: contain; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.robot-panel header, .robot-panel form, .robot-task { display: flex; align-items: center; gap: 10px; }
+.robot-panel header { justify-content: space-between; margin-bottom: 8px; }
+.robot-panel h2 { margin: 0; font-size: 16px; }
+.robot-panel header button { border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; width: 34px; height: 34px; }
+.robot-helper .robot-task { width: 100%; min-height: 44px; margin: 5px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; text-align: left; font-size: 14px; text-decoration: none; background: var(--paper); color: var(--ink); }
+.robot-task svg { width: 17px; flex-shrink: 0; color: var(--primary); }
+.robot-task svg:last-child { width: 14px; margin-left: auto; color: var(--muted); }
+.robot-helper .robot-task:hover { background: var(--secondary); }
+.robot-panel form { margin: 7px 0; }
+.robot-panel input { width: 0; flex: 1; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.robot-panel form button { padding: 9px 14px; border: none; border-radius: 8px; background: var(--primary); color: var(--primary-foreground); }
+.robot-helper .robot-minimize { padding: 8px 0 0; border: 0; font-size: 12px; color: var(--muted); background: transparent; }
+.robot-helper :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .robot-helper, .robot-figure.is-happy, .robot-helper[data-open=true] .robot-arm.right { animation: none; }
+}
+@media (max-width: 600px) { .robot-launch:not(.compact) { width: 62px; height: 68px; } .robot-figure { scale: .84; transform-origin: center; } }

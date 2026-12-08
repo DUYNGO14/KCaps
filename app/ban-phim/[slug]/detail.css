@@ -1,0 +1,51 @@
+.pdp { width: min(1240px, 92%); margin: 0 auto; padding: 24px 0 80px; }
+.pdp-crumb, .pdp-source, .pdp-sounds a { display: flex; gap: 8px; align-items: center; }
+.pdp-crumb { flex-wrap: wrap; color: var(--muted); font-size: 13px; margin-bottom: 26px; }
+.pdp-crumb span { color: var(--ink); }
+.pdp-hero, .pdp-details { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 76px); }
+.pdp-frame { overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: var(--surface-2); aspect-ratio: 4/3; }
+.pdp-frame img, .pdp-thumbs img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.pdp-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 3px; }
+.pdp-thumbs button { flex: 0 0 66px; height: 50px; background: var(--surface); padding: 2px; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; cursor: pointer; }
+.pdp-thumbs button[aria-pressed=true] { border-color: var(--primary); }
+.pdp-buy { align-self: center; padding-block: 8px; }
+.pdp-brand { font-size: 13px; color: var(--primary); font-weight: 700; }
+.pdp h1 { font-size: clamp(30px, 4vw, 60px); line-height: 1.08; margin: 10px 0; overflow-wrap: anywhere; }
+.pdp-buy small, .pdp-lead, .pdp-details p, .pdp-specs dt { color: var(--muted); }
+.pdp-lead { margin: 18px 0; }
+.pdp-price { padding-top: 18px; border-top: 1px solid var(--line); font-weight: 750; font-size: clamp(24px, 3vw, 34px); }
+.pdp-status { display: inline-block; padding: 3px 10px; border-radius: 6px; color: var(--primary); background: var(--secondary); font-size: 13px; }
+.pdp-order { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.pdp-order > .button { flex: 1; gap: 8px; justify-content: center; }
+.pdp-stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; }
+.pdp-stepper button { min-width: 38px; height: 44px; background: transparent; border: 0; color: inherit; cursor: pointer; }
+.pdp-stepper span { min-width: 2ch; text-align: center; }
+.pdp-order button:disabled { opacity: .55; cursor: default; }
+.pdp-source, .pdp-feedback { font-size: 13px; margin-top: 12px; color: var(--primary); }
+.pdp-feedback:empty { display: none; }
+.pdp-details { margin-top: clamp(28px, 5vw, 68px); border-top: 1px solid var(--line); padding-top: 30px; }
+.pdp-details h2 { font-size: clamp(20px, 2.3vw, 29px); margin-bottom: 16px; line-height: 1.25; }
+.pdp-specs div { display: grid; grid-template-columns: minmax(95px, 1fr) 2fr; padding: 12px 0; border-bottom: 1px solid var(--line); gap: 12px; }
+.pdp-specs dd { font-weight: 600; overflow-wrap: anywhere; }
+.pdp-read { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--primary); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.pdp-read:hover { background: var(--secondary); border-color: var(--primary); }
+html:has(.pdp-reader[open]) { overflow: hidden; }
+.pdp-reader { width: min(720px, calc(100% - 32px)); max-height: none; margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px #0004; }
+.pdp-reader::backdrop { background: rgb(12 12 22 / 65%); }
+.pdp-reader-sheet { display: flex; flex-direction: column; max-height: 84dvh; overflow: hidden; }
+.pdp-reader header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px clamp(18px, 4vw, 36px); border-bottom: 1px solid var(--line); }
+.pdp-reader header span { color: var(--muted); font-size: 13px; }
+.pdp-reader header h2 { margin: 4px 0 0; font-size: clamp(19px, 3vw, 26px); overflow-wrap: anywhere; }
+.pdp-reader header button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: inherit; cursor: pointer; }
+.pdp-reader article { overflow-y: auto; overscroll-behavior: contain; padding: 22px clamp(18px, 4vw, 36px) 32px; overflow-wrap: anywhere; }
+.pdp-reader article p { margin: 0 0 .8em; color: var(--ink); line-height: 1.75; white-space: pre-line; }
+.pdp-reader article h3 { margin: 1.65em 0 .65em; color: var(--primary); font-size: 1.05rem; }
+.pdp-reader article > :first-child { margin-top: 0; }
+.pdp-read:focus-visible, .pdp-reader button:focus-visible, .pdp-reader article:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.pdp-sounds { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); padding: 18px; border-radius: 12px; }
+.pdp-sounds a { padding-top: 10px; font-size: 14px; }
+.pdp-sounds svg { flex-shrink: 0; color: var(--primary); }
+@media (max-width: 760px) {
+  .pdp-hero, .pdp-details { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pdp-crumb { margin-bottom: 16px; }
+}
